@@ -80,6 +80,13 @@ export interface SiteCopy {
       pdf: string;
       pdfHint: string;
     };
+    appsTitle: string;
+    appsSub: string;
+    /** The sibling apps, hosted on their own subdomains. */
+    apps: {
+      mypdf: { name: string; hint: string };
+      mymetadata: { name: string; hint: string };
+    };
     whyTitle: string;
     why: Array<{ title: string; body: string }>;
     recoverTitle: string;
@@ -137,6 +144,18 @@ const en: SiteCopy = {
       formsHint: 'Surveys · forms.inled.es',
       pdf: 'PDF',
       pdfHint: 'Read, annotate, save',
+    },
+    appsTitle: 'More from Insuite',
+    appsSub: 'Separate apps, same rule: nothing leaves your device.',
+    apps: {
+      mypdf: {
+        name: 'MyPDF',
+        hint: 'Merge, split, rotate, OCR and protect PDFs, entirely in the browser.',
+      },
+      mymetadata: {
+        name: 'MyMetadata',
+        hint: 'See and delete EXIF, GPS, authorship and AI marks in photos, PDF and Office files.',
+      },
     },
     whyTitle: 'Why it is built this way',
     why: [
@@ -215,6 +234,18 @@ const es: SiteCopy = {
       pdf: 'PDF',
       pdfHint: 'Leer, anotar, guardar',
     },
+    appsTitle: 'Más de Insuite',
+    appsSub: 'Otras apps, la misma regla: nada sale de tu dispositivo.',
+    apps: {
+      mypdf: {
+        name: 'MyPDF',
+        hint: 'Unir, dividir, girar, OCR y proteger PDF, todo dentro del navegador.',
+      },
+      mymetadata: {
+        name: 'MyMetadata',
+        hint: 'Ver y borrar EXIF, GPS, autoría y marcas de IA en fotos, PDF y archivos de Office.',
+      },
+    },
     whyTitle: 'Por qué está hecho así',
     why: [
       {
@@ -292,6 +323,18 @@ const fr: SiteCopy = {
       pdf: 'PDF',
       pdfHint: 'Lire, annoter, enregistrer',
     },
+    appsTitle: 'Ailleurs dans Insuite',
+    appsSub: 'Des applications distinctes, la même règle : rien ne quitte votre appareil.',
+    apps: {
+      mypdf: {
+        name: 'MyPDF',
+        hint: 'Fusionner, découper, pivoter, océriser et protéger des PDF, entièrement dans le navigateur.',
+      },
+      mymetadata: {
+        name: 'MyMetadata',
+        hint: 'Voir et supprimer EXIF, GPS, auteur et marques d’IA dans les photos, PDF et fichiers Office.',
+      },
+    },
     whyTitle: 'Pourquoi c’est conçu ainsi',
     why: [
       {
@@ -362,6 +405,18 @@ const it: SiteCopy = {
       formsHint: 'Sondaggi · forms.inled.es',
       pdf: 'PDF',
       pdfHint: 'Leggi, annota, salva',
+    },
+    appsTitle: 'Altro da Insuite',
+    appsSub: 'App separate, la stessa regola: niente esce dal tuo dispositivo.',
+    apps: {
+      mypdf: {
+        name: 'MyPDF',
+        hint: 'Unisci, dividi, ruota, applica OCR e proteggi PDF, tutto nel browser.',
+      },
+      mymetadata: {
+        name: 'MyMetadata',
+        hint: 'Vedi ed elimina EXIF, GPS, autore e tracce AI in foto, PDF e file di Office.',
+      },
     },
     whyTitle: 'Perché è fatto così',
     why: [

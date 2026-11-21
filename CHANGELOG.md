@@ -9,6 +9,12 @@ notes. Entries describe what users experience, not internal refactors.
 
 ### Added
 
+- **The rest of the family is on the landing page.** The editors row now also
+  lists Forms, and a "More from Insuite" section points at **MyPDF**
+  (mypdf.inled.es), the PDF toolkit that also runs entirely in the browser, and
+  **MyMetadata** (mymetadata.inled.es), which shows and deletes EXIF, GPS,
+  authorship and AI marks. Both open their own site, and both marks are served
+  from our CDN rather than copied here.
 - **The site is four screens, in four languages.** `/` is the English landing
   page, with `/es`, `/fr` and `/it` served in Spanish, French and Italian; the
   app home follows them at `/es/home`, `/fr/home` and `/it/home`. Each is a real

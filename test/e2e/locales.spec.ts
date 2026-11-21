@@ -15,6 +15,7 @@ const ROUTES = [
     lang: 'en',
     title: 'Your Office, in the browser.',
     menu: 'English',
+    apps: 'More from Insuite',
     canonical: 'https://office.inled.es/',
   },
   {
@@ -22,6 +23,7 @@ const ROUTES = [
     lang: 'es',
     title: 'Tu Office, en el navegador.',
     menu: 'Español',
+    apps: 'Más de Insuite',
     canonical: 'https://office.inled.es/es',
   },
   {
@@ -29,6 +31,7 @@ const ROUTES = [
     lang: 'fr',
     title: 'Votre Office, dans le navigateur.',
     menu: 'Français',
+    apps: 'Ailleurs dans Insuite',
     canonical: 'https://office.inled.es/fr',
   },
   {
@@ -36,6 +39,7 @@ const ROUTES = [
     lang: 'it',
     title: 'Il tuo Office, nel browser.',
     menu: 'Italiano',
+    apps: 'Altro da Insuite',
     canonical: 'https://office.inled.es/it',
   },
 ];
@@ -48,6 +52,7 @@ test.describe('translated landing pages', () => {
       await expect(page.locator('.hero h1')).toHaveText(route.title);
       await expect(page.locator('html')).toHaveAttribute('lang', route.lang);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', route.canonical);
+      await expect(page.locator('#apps-title')).toHaveText(route.apps);
 
       // The menu's current entry follows the route, not navigator.language.
       await page.locator('.lang-trigger').click();
@@ -64,6 +69,21 @@ test.describe('translated landing pages', () => {
     const response = await page.goto('/es/');
     expect(response?.status()).toBe(200);
     await expect(page.locator('.hero h1')).toHaveText('Tu Office, en el navegador.');
+  });
+
+  test('the sibling apps are linked with their own logos', async ({ page }) => {
+    await page.goto('/');
+
+    // MyPDF and MyMetadata are their own sites, not another editor of this one:
+    // the marks are served by the CDN host, so nothing is copied into the repo.
+    const apps = page.locator('.apps a.app-card');
+    await expect(apps).toHaveCount(2);
+    await expect(apps.nth(0)).toHaveAttribute('href', 'https://mypdf.inled.es');
+    await expect(apps.nth(0).locator('img')).toHaveAttribute('src', 'https://hosted.inled.es/cdn/MYPDF.png');
+    await expect(apps.nth(0)).toContainText('MyPDF');
+    await expect(apps.nth(1)).toHaveAttribute('href', 'https://mymetadata.inled.es');
+    await expect(apps.nth(1).locator('img')).toHaveAttribute('src', 'https://hosted.inled.es/cdn/mymetadata.svg');
+    await expect(apps.nth(1)).toContainText('MyMetadata');
   });
 
   test('the editor keeps the page language', async ({ page }) => {
@@ -103,13 +123,15 @@ test('the rail menu offers the document types and a file', async ({ page }) => {
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   await expect(page.locator('#rail-picker-menu')).toBeVisible();
 
-  // Three blank document types, then the way in for an existing file.
+  // Three blank document types, the sibling Forms app, then the way in for an
+  // existing file.
   const items = page.locator('#rail-picker-menu [role="menuitem"]');
-  await expect(items).toHaveCount(4);
+  await expect(items).toHaveCount(5);
   await expect(items.nth(0)).toHaveAttribute('href', '/editor?new=docx');
   await expect(items.nth(1)).toHaveAttribute('href', '/editor?new=xlsx');
   await expect(items.nth(2)).toHaveAttribute('href', '/editor?new=pptx');
-  await expect(items.nth(3)).toHaveAttribute('data-open-file', '');
+  await expect(items.nth(3)).toHaveAttribute('href', 'https://forms.inled.es');
+  await expect(items.nth(4)).toHaveAttribute('data-open-file', '');
 
   await page.keyboard.press('Escape');
   await expect(page.locator('#rail-picker-menu')).toBeHidden();

@@ -136,11 +136,18 @@
   font-size: 14px;
 }
 
-/* ---- the four editors ---- */
+/* ---- the editors ---- */
 
+/*
+ * `auto-fit` instead of a fixed four: the row now holds five entries (Word,
+ * Excel, PowerPoint, Forms, PDF), and a fourth column plus an orphan looks like
+ * a mistake. The minimum is what a card needs for its icon, two lines of text
+ * and the chevron, so the same rule gives five across on a desktop, three on a
+ * tablet and one on a phone without a breakpoint per count.
+ */
 .products {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 14px;
 }
 
@@ -201,6 +208,76 @@
 
 .product:hover .product-arrow {
   color: var(--accent);
+}
+
+/* ---- the sibling apps ---- */
+
+/*
+ * Two wide cards rather than a grid of four: MyPDF and MyMetadata are their own
+ * sites on their own subdomains, not another file type to open here. The domain
+ * is printed next to the name so it is clear the click leaves office.inled.es.
+ */
+.apps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.app-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--ink);
+  box-shadow: var(--shadow-1);
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    transform 140ms ease;
+}
+
+.app-card:hover {
+  border-color: #c7d9ea;
+  box-shadow: var(--shadow-2);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.app-mark {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  object-fit: contain;
+}
+
+.app-body {
+  min-width: 0;
+}
+
+.app-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.app-domain {
+  color: var(--ink-4);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.app-hint {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 1.55;
 }
 
 /* ---- the three points ---- */
@@ -275,8 +352,8 @@
 }
 
 @media (max-width: 900px) {
-  .products {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .apps {
+    grid-template-columns: 1fr;
   }
 
   .points {
@@ -289,8 +366,11 @@
 }
 
 @media (max-width: 560px) {
-  .products {
-    grid-template-columns: 1fr;
+  /* Side by side, a two-line heading and its subtitle squeeze each other into
+     three-word columns; on a phone the head reads better stacked. */
+  .section-head {
+    flex-direction: column;
+    gap: 4px;
   }
 
   .section {

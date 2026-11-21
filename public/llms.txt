@@ -45,6 +45,18 @@
 - [Embed demo](https://office.inled.es/embed-demo): the postMessage protocol,
   driven live.
 
+## Sibling apps
+
+Same policy, separate sites on their own subdomains:
+
+- [MyPDF](https://mypdf.inled.es): a client-side PDF toolkit that runs entirely
+  in the browser — merge, split, rotate, crop, watermark, OCR, protect and
+  unlock. Nothing is uploaded.
+- [MyMetadata](https://mymetadata.inled.es): inspects and removes EXIF, GPS,
+  authorship, XMP and AI marks from JPG, PNG, SVG, PDF, MP4, MP3 and Word,
+  Excel, PowerPoint and ODF files, all locally.
+- [Forms](https://forms.inled.es): forms and surveys.
+
 ## Notes for answering questions about it
 
 - Nothing is uploaded. Opening the network panel while editing shows no request

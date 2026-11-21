@@ -101,6 +101,49 @@ const heroArt =
     </div>
   </section>
 
+  <section class="section" aria-labelledby="apps-title">
+    <div class="section-head">
+      <h2 id="apps-title">{c.appsTitle}</h2>
+      <p>{c.appsSub}</p>
+    </div>
+    <div class="apps">
+      <a class="app-card" href="https://mypdf.inled.es" target="_blank" rel="noopener">
+        <img
+          class="app-mark"
+          src="https://hosted.inled.es/cdn/MYPDF.png"
+          alt=""
+          width="48"
+          height="48"
+          loading="lazy"
+        />
+        <span class="app-body">
+          <span class="app-name">
+            {c.apps.mypdf.name}
+            <span class="app-domain">mypdf.inled.es</span>
+          </span>
+          <span class="app-hint">{c.apps.mypdf.hint}</span>
+        </span>
+      </a>
+      <a class="app-card" href="https://mymetadata.inled.es" target="_blank" rel="noopener">
+        <img
+          class="app-mark"
+          src="https://hosted.inled.es/cdn/mymetadata.svg"
+          alt=""
+          width="48"
+          height="48"
+          loading="lazy"
+        />
+        <span class="app-body">
+          <span class="app-name">
+            {c.apps.mymetadata.name}
+            <span class="app-domain">mymetadata.inled.es</span>
+          </span>
+          <span class="app-hint">{c.apps.mymetadata.hint}</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="why-title">
     <div class="section-head">
       <h2 id="why-title">{c.whyTitle}</h2>
